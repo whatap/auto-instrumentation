@@ -194,6 +194,8 @@ docker login
 - Multi-platform 빌드는 단일 플랫폼 빌드보다 시간이 더 걸릴 수 있습니다
 - 최종 이미지에는 Node.js 런타임이 포함되지 않습니다 (파일 복사만 수행)
 - 에이전트 버전은 Whatap 공식 릴리스 버전을 사용해야 합니다
+- **지원 Node.js 런타임: 17 이상** — `whatap` npm 2.0.x 는 `engines.node: ">=17"` 이며 `structuredClone`(Node 17+ 전역)을 사용합니다. Node 16 이하 앱에 주입하면 첫 HTTP 요청에서 `ReferenceError: structuredClone is not defined` 로 앱이 종료됩니다(KAZAA-6829). Node 16 이하 워크로드는 자동주입 대상에서 제외하세요.
+- 앱 컨테이너가 init(uid 1001)과 다른 non-root uid 로 실행돼도 에이전트가 설정을 갱신할 수 있도록, init 은 `/whatap-agent`·`/whatap-agent/logs` 를 0777, 생성한 `whatap.conf` 를 0666 으로 둡니다(KAZAA-6829).
 
 ## 관련 링크
 

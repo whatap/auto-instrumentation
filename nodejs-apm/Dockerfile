@@ -66,8 +66,13 @@ RUN echo '#!/bin/sh' > /init.sh && \
     echo 'app_name=$AN' >> /init.sh && \
     echo 'app_process_name=$APN' >> /init.sh && \
     echo 'EOF' >> /init.sh && \
-    echo '  chmod 644 "$TARGET_FILE" 2>/dev/null || true' >> /init.sh && \
     echo 'fi' >> /init.sh && \
+    echo '# KAZAA-6829: app container may run as a different non-root uid (e.g. 1000) than this init (1001).' >> /init.sh && \
+    echo '# The agent rewrites whatap.conf (updateConfig) and the native agent creates files/logs under WHATAP_HOME,' >> /init.sh && \
+    echo '# so make the shared volume root, logs dir and whatap.conf writable for any uid in the pod.' >> /init.sh && \
+    echo 'mkdir -p "${WHATAP_HOME}/logs" 2>/dev/null || true' >> /init.sh && \
+    echo 'chmod 0777 "${WHATAP_HOME}" "${WHATAP_HOME}/logs" 2>/dev/null || echo "[whatap-nodejs-init] WARN: chmod ${WHATAP_HOME} failed"' >> /init.sh && \
+    echo 'chmod 0666 "$TARGET_FILE" 2>/dev/null || echo "[whatap-nodejs-init] WARN: chmod $TARGET_FILE failed (agent conf updates may fail for non-owner uid)"' >> /init.sh && \
     echo 'echo "[whatap-nodejs-init] done. whatap.conf: $TARGET_FILE"' >> /init.sh && \
     chmod +x /init.sh
 

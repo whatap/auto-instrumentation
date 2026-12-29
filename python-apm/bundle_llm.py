@@ -17,7 +17,7 @@ import urllib.request
 LLM_URL = "https://repo.whatap.io/python/llm/whatap-python-llm.tar.gz"
 # The upstream URL is mutable. Changing this pin requires revalidating the SDK
 # path contract and both Linux binaries; never silently accept a changed bundle.
-LLM_SHA256 = "090ddd8af06c504c2fddaacb41b7830c1ab5f5b8c0e4e291b23c3115927c090e"
+LLM_SHA256 = "89782ede85df657df81e3d9d78046cff27c172aa5685cd14cff820a71c316178"
 LINUX_MACHINES = {"amd64": 62, "arm64": 183}
 DOWNLOAD_TIMEOUT_SECONDS = 60
 
